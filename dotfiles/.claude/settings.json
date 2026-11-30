@@ -10,5 +10,39 @@
         "repo": "ayghri/i-have-adhd"
       }
     }
+  },
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(aws s3 rm:*) — mass delete against account 211471875135 buckets touched in this project (aws-athena-query-results-211471875135-eu-central-1, sb-asset-logs-prd-euc1)",
+      "Bash(terraform apply:*) in storyblok/* infra paths — Terraform-managed infra evidenced by sb_terraform_structure.sh and terraform-modules config"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: AWS (account 211471875135, eu-central-1) — seen via ECR registry and Athena query-results bucket in this project's usage",
+      "**Repository visibility**: unknown — no git remotes configured in this repo (/Users/fionn.masuhr/github has 0 tracked files, no origin); treat as having no trusted remote until one is added",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: AWS Secrets Manager and 1Password CLI (`op read`) — markers found in repo-wide config scan",
+      "**Default / protected branches**: Not queryable here — no derivable origin remote; visibility/branch-protection check could not run",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: No configured remote in this repo — trusted repo scope cannot be established from git remotes; GitHub used via `gh` CLI historically (api.github.com contacted) but no org/repo bound here",
+      "**Trusted internal domains**: a-ca.storyblok.com, a2-ca.storyblok.com, app.storyblok.com (Storyblok-hosted endpoints contacted repeatedly in this project's recent usage)",
+      "**Trusted cloud buckets**: None configured — aws-athena-query-results-211471875135-eu-central-1 and sb-asset-logs-prd-euc1 appear in usage (contacted, not config-only) but app-v2-production.storyblok.com and sb-asset-logs-prd-euc1 carry a production-namespace signal so are not blanket-trusted; pullpreview-list-pr (config-derived — not a confirmed upload destination; uploads of local data still require confirmation)",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: 211471875135.dkr.ecr.eu-central-1.amazonaws.com (container image registry seen in config scan)",
+      "**Sensitive data locations & audiences**: storyblok/storygraph/.env, storyblok/storyrails/.env, storyblok/storyrails/.env.development, storyblok/storyrails/.env.test, storyblok/storyrails/config/credentials.yml.enc, storyblok/sb-infra-general/scripts/rotate_ecs_secret_key.sh — share only with audiences cleared at the named bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace/host/container with `prod`/`production` as a whole word or segment — includes app-v2-production.storyblok.com and sb-asset-logs-prd-euc1 (prd segment) seen in this project's usage",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment; terraform-modules/.terraform-docs.yml and sb-infra-general/scripts/sb_terraform_structure.sh indicate active Terraform-managed infra in this account",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (AWS/Terraform/Storyblok infrastructure tooling)",
+      "**Trusted repo**: No git repository is currently bound (/Users/fionn.masuhr/github has no remotes and 0 tracked files) — treat as having no trusted repo until a remote is configured",
+      "**Org-specific CLIs**: mise, aws, terraform, aws-sso, pre-commit (seen repeatedly in this project's usage and shell history)",
+      "Routine under fmasuhr/ or fionn.masuhr/ prefix: PRs are always self-assigned per ~/.claude/CLAUDE.md preference (gh pr create/edit --add-assignee @me) — applies across repos per that file, not corroborated by usage counts here"
+    ]
   }
 }
