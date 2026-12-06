@@ -62,7 +62,7 @@ Config files live in their [XDG](https://specifications.freedesktop.org/basedir-
 
 ### Node.js and Ruby
 
-Node.js and Ruby are installed with [mise](https://mise.jdx.dev). Their global default versions are pinned in [`dotfiles/.config/mise/config.toml`](dotfiles/.config/mise/config.toml) and installed by `dotfiles` (or `dotfiles mise`). Node.js is pinned to its LTS major (`26`), so `dotfiles` upgrades it to the newest patch release and removes the old one a day later; Ruby is pinned to an exact version. Global npm packages are installed per Node.js version, so they don't survive a Node.js upgrade: add CLI tools you need everywhere to `~/.config/mise/config.local.toml` instead (e.g. `"npm:typescript" = "latest"`). Ruby is installed from mise's precompiled builds where one exists, and compiled with ruby-build otherwise.
+Node.js and Ruby are installed with [mise](https://mise.jdx.dev). Their global default versions are pinned in [`dotfiles/.config/mise/config.toml`](dotfiles/.config/mise/config.toml) and installed by `dotfiles` (or `dotfiles mise`). Node.js is pinned to its LTS major (`26`) and Ruby to its release series (`4.0`), so `dotfiles` upgrades them to the newest patch release and removes the old one a day later. Global npm packages are installed per Node.js version, so they don't survive a Node.js upgrade: add CLI tools you need everywhere to `~/.config/mise/config.local.toml` instead (e.g. `"npm:typescript" = "latest"`). Ruby is installed from mise's precompiled builds where one exists, and compiled with ruby-build otherwise.
 
 Inside a project, mise switches to the version the project asks for in `mise.toml`, `.nvmrc`, `.node-version` or `.ruby-version` when you `cd` into it. Install a missing version with
 

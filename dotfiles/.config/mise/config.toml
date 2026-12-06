@@ -5,11 +5,11 @@
 # Global default versions, installed and upgraded by `dotfiles`. Keep them on
 # supported releases (Node.js LTS, a maintained Ruby series).
 [tools]
-# The LTS major only: `mise upgrade` installs its newest patch release, moving
-# to the next LTS major stays a deliberate change
+# The Node.js LTS major and the Ruby release series (Ruby has no LTS):
+# `mise upgrade` installs their newest patch release, moving to the next major
+# or series stays a deliberate change
 node = "26"
-# Exact version, bumped by hand
-ruby = "4.0.10"
+ruby = "4.0"
 
 [settings]
 # Read per-project .nvmrc, .node-version and .ruby-version files; they are off
