@@ -16,7 +16,6 @@ bundle: | /opt/homebrew/bin/brew
 
 .PHONY: mise
 mise: | stow
-	mise install
 	mise upgrade --global
 
 .PHONY: ohmyzsh
