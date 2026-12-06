@@ -2,7 +2,6 @@
   name = Fionn Masuhr
   email = (none)
 [core]
-  excludesfile = ~/.gitignore_global
   pager = delta
 [fetch]
   prune = true
@@ -11,5 +10,6 @@
 [delta]
   navigate = true
 
+# Local settings stay in $HOME next to the other *.local files
 [include]
   path = ~/.gitconfig.local
