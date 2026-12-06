@@ -1,11 +1,9 @@
-GEMS = bundler
-
 ZSH ?= $(HOME)/.oh-my-zsh
 
 FOLDER = ~/github ~/.terraform.d/plugin-cache
 
 .PHONY: default
-default: softwareupdate stow bundle mise gems $(FOLDER)
+default: softwareupdate stow bundle mise $(FOLDER)
 
 # Tasks
 
@@ -24,10 +22,6 @@ mise: | stow
 .PHONY: ohmyzsh
 ohmyzsh: | $(ZSH) $(ZSH)/custom/themes/af-magic.zsh-theme
 	sh $(ZSH)/tools/upgrade.sh
-
-.PHONY: gems
-gems: | mise
-	mise exec -- gem install $(GEMS)
 
 .PHONY: softwareupdate
 softwareupdate:
