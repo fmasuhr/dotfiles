@@ -35,7 +35,7 @@ softwareupdate:
 
 .PHONY: stow
 stow: | bundle
-	stow -t "$(HOME)" -R dotfiles
+	stow --no-folding -t "$(HOME)" -R dotfiles
 
 # Files
 
