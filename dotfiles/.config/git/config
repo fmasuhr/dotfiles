@@ -1,4 +1,3 @@
-# git also reads its default excludes file ~/.config/git/ignore, so core.excludesfile isn't set
 [user]
   name = Fionn Masuhr
   email = (none)
