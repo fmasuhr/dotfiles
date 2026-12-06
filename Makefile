@@ -34,8 +34,8 @@ softwareupdate:
 	softwareupdate -ai --verbose
 
 .PHONY: stow
-stow: | bundle ohmyzsh ~/.config/mise
-	stow -t "$(HOME)" -R dotfiles
+stow: | bundle ohmyzsh
+	stow --no-folding -t "$(HOME)" -R dotfiles
 
 # Files
 
@@ -47,11 +47,6 @@ $(ZSH)/custom/themes/af-magic.zsh-theme:
 
 $(ZSH):
 	sh -c "$$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-# Created before stow, so stow links config.toml instead of the whole directory
-# and files mise writes there (e.g. config.local.toml) stay out of this repository
-~/.config/mise:
-	mkdir -p $@
 
 /opt/homebrew/bin/brew:
 	/bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
