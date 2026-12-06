@@ -1,8 +1,6 @@
 [user]
   name = Fionn Masuhr
   email = (none)
-[core]
-  excludesfile = ~/.gitignore_global
 [fetch]
   prune = true
 # Sign commits and tags with an SSH key from 1Password. The public key is set
@@ -17,5 +15,6 @@
   program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
   allowedSignersFile = ~/.ssh/allowed_signers
 
+# Local settings stay in $HOME next to the other *.local files
 [include]
   path = ~/.gitconfig.local

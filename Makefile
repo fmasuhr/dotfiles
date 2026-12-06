@@ -41,15 +41,15 @@ softwareupdate:
 
 .PHONY: stow
 stow: | bundle ohmyzsh ~/.ssh
-	stow -t "$(HOME)" -R dotfiles
+	stow --no-folding -t "$(HOME)" -R dotfiles
 
 # Files
 
 $(FOLDER): | stow
 	mkdir -p $@
 
-# Created before stow, so stow links only ~/.ssh/config instead of linking the
-# whole directory into this repository (where keys and known_hosts would land).
+# Created before stow with the mode ssh-keygen uses, since it holds private keys
+# (stow would create it with the default mode 755).
 ~/.ssh:
 	mkdir -m 700 $@
 
