@@ -18,10 +18,10 @@ Clone the GitHub repository somewhere on your machine (I prefer `~/.dotfiles`)
 git clone https://github.com/fmasuhr/dotfiles.git ~/.dotfiles
 ```
 
-Configure email as this is done per repository. The git config lives in `~/.config/git/config` and includes `~/.gitconfig.local` for local settings.
+Configure email as this is done per repository. The git config lives in `~/.config/git/config` and includes `~/.config/git/config.local` for local settings.
 
 ```sh
-# ~/.gitconfig.local
+# ~/.config/git/config.local
 [user]
   email = your@email.com
 
@@ -80,11 +80,11 @@ If `STARRED_LIST_NAME` is empty, the script falls back to syncing every starred 
 
 ## Customization
 
-Make your own customizations locally by placing one of the following files into your home folder
+Make your own customizations locally in the following files. Each sits next to the file it extends and is loaded if it exists.
 
 * `~/.aliases.local`
+* `~/.config/git/config.local`
 * `~/.functions.local`
-* `~/.gitconfig.local`
 * `~/.zshrc.local`
 
 Executables in the directory `~/.bin.local` are on the `PATH`, before the ones in `bin/`.
