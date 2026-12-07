@@ -27,13 +27,18 @@ softwareupdate:
 	softwareupdate -ai --verbose
 
 .PHONY: stow
-stow: | bundle ohmyzsh
+stow: | bundle ohmyzsh ~/.ssh
 	stow --no-folding -t "$(HOME)" -R dotfiles
 
 # Files
 
 $(FOLDER): | stow
 	mkdir -p $@
+
+# Created before stow with the mode ssh-keygen uses, since it holds private keys
+# (stow would create it with the default mode 755).
+~/.ssh:
+	mkdir -m 700 $@
 
 $(ZSH)/custom/themes/af-magic.zsh-theme:
 	ln -sf "$(DOTFILES)/themes/$$(basename "$@")" "$@"
