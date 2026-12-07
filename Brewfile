@@ -5,9 +5,12 @@ brew 'jq'
 brew 'libidn2' # required by wget
 brew 'mas'
 brew 'mise'
+brew 'starship'
 brew 'stow'
 brew 'the_silver_searcher'
 brew 'wget'
+brew 'zsh-autosuggestions'
+brew 'zsh-syntax-highlighting'
 
 tap 'hashicorp/tap', trusted: true
 brew 'hashicorp/tap/terraform', link: true
