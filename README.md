@@ -92,7 +92,7 @@ If `STARRED_LIST_NAME` is empty, the script falls back to syncing every starred 
 
 The `Brewfile` installs these tools in addition to the standard ones. Standard commands like `ls`, `cat`, `find`, `grep` and `cd` are not aliased to them, so scripts and existing habits keep working.
 
-* [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) searches file contents, respecting `.gitignore`. It replaces `the_silver_searcher` (`ag`).
+* [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) searches file contents, respecting `.gitignore`.
 * [fd](https://github.com/sharkdp/fd) finds files by name, respecting `.gitignore`.
 * [fzf](https://github.com/junegunn/fzf) is a fuzzy finder, with its shell integration enabled in `.zshrc`:
   * `Ctrl-R` searches the shell history
