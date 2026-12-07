@@ -93,9 +93,9 @@ If `STARRED_LIST_NAME` is empty, the script falls back to syncing every starred 
 Make your own customizations locally by placing one of the following files into your home folder
 
 * `~/.aliases.local`
+* `~/.config/mise/config.local.toml`
 * `~/.functions.local`
 * `~/.gitconfig.local`
-* `~/.config/mise/config.local.toml`
 * `~/.zshrc.local`
 
 Executables in the directory `~/.bin.local` are on the `PATH`, before the ones in `bin/`.
