@@ -18,10 +18,10 @@ Clone the GitHub repository somewhere on your machine (I prefer `~/.dotfiles`)
 git clone https://github.com/fmasuhr/dotfiles.git ~/.dotfiles
 ```
 
-Configure email as this is done per repository. The git config lives in `~/.config/git/config` and includes `~/.gitconfig.local` for local settings.
+Configure email as this is done per repository. The git config lives in `~/.config/git/config` and includes `~/.config/git/config.local` for local settings.
 
 ```sh
-# ~/.gitconfig.local
+# ~/.config/git/config.local
 [user]
   email = your@email.com
 
@@ -58,7 +58,17 @@ Or trigger an update of dotfiles via [stow](https://www.gnu.org/software/stow/)
 dotfiles stow
 ```
 
-Config files live in their [XDG](https://specifications.freedesktop.org/basedir-spec/latest/) location `~/.config/<tool>/` where the tool supports it natively (git, RubyGems), so the home folder stays clean.
+Config files live in their [XDG](https://specifications.freedesktop.org/basedir-spec/latest/) location `~/.config/<tool>/` where the tool supports it natively (git, mise, RubyGems), so the home folder stays clean.
+
+### Node.js and Ruby
+
+Node.js and Ruby are installed with [mise](https://mise.jdx.dev). Their global default versions are pinned in [`dotfiles/.config/mise/config.toml`](dotfiles/.config/mise/config.toml) and installed by `dotfiles` (or `dotfiles mise`). Node.js is pinned to its LTS major (`26`) and Ruby to its release series (`4.0`), so `dotfiles` upgrades them to the newest patch release and removes the old one a day later. Global npm packages are installed per Node.js version, so they don't survive a Node.js upgrade: add CLI tools you need everywhere to `~/.config/mise/config.local.toml` instead (e.g. `"npm:typescript" = "latest"`). Ruby is installed from mise's precompiled builds where one exists, and compiled with ruby-build otherwise.
+
+Inside a project, mise switches to the version the project asks for in `mise.toml`, `.nvmrc`, `.node-version` or `.ruby-version` when you `cd` into it. Install a missing version with
+
+```sh
+mise install
+```
 
 ### Projects
 
@@ -80,11 +90,12 @@ If `STARRED_LIST_NAME` is empty, the script falls back to syncing every starred 
 
 ## Customization
 
-Make your own customizations locally by placing one of the following files into your home folder
+Make your own customizations locally in the following files. Each sits next to the file it extends and is loaded if it exists.
 
 * `~/.aliases.local`
+* `~/.config/git/config.local`
+* `~/.config/mise/config.local.toml`
 * `~/.functions.local`
-* `~/.gitconfig.local`
 * `~/.zshrc.local`
 
 Executables in the directory `~/.bin.local` are on the `PATH`, before the ones in `bin/`.
