@@ -1,8 +1,14 @@
 [user]
   name = Fionn Masuhr
   email = (none)
+[core]
+  pager = delta
 [fetch]
   prune = true
+[interactive]
+  diffFilter = delta --color-only
+[delta]
+  navigate = true
 
 # Local settings in ~/.config/git/config.local; git resolves a relative path
 # from the file that includes it
