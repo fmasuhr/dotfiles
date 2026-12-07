@@ -1,4 +1,3 @@
-brew 'autoconf' # required by rbenv and ruby-build
 brew 'awscli'
 brew 'bat'
 brew 'direnv'
@@ -11,10 +10,8 @@ brew 'git-delta'
 brew 'jq'
 brew 'libidn2' # required by wget
 brew 'mas'
-brew 'pkg-config' # required by rbenv and ruby-build
-brew 'rbenv'
+brew 'mise'
 brew 'ripgrep'
-brew 'ruby-build'
 brew 'stow'
 brew 'wget'
 brew 'zoxide'
