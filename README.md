@@ -83,8 +83,8 @@ If `STARRED_LIST_NAME` is empty, the script falls back to syncing every starred 
 Make your own customizations locally in the following files. Each sits next to the file it extends and is loaded if it exists.
 
 * `~/.aliases.local`
-* `~/.functions.local`
 * `~/.config/git/config.local`
+* `~/.functions.local`
 * `~/.zshrc.local`
 
 Executables in the directory `~/.bin.local` are on the `PATH`, before the ones in `bin/`.
