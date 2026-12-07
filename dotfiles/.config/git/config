@@ -4,6 +4,7 @@
 [fetch]
   prune = true
 
-# Local settings stay in $HOME next to the other *.local files
+# Local settings in ~/.config/git/config.local; git resolves a relative path
+# from the file that includes it
 [include]
-  path = ~/.gitconfig.local
+  path = config.local
